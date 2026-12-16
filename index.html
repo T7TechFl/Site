@@ -15,6 +15,24 @@ body{margin:0;background:#F6F6F2;color:#13202B}
 a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #0B6B58;outline-offset:2px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 a{color:#0B6B58}a:hover{color:#084C3F}
+
+/* Site header: same menu on every page, pinned to the top while scrolling */
+html{scroll-padding-top:calc(var(--sh-h,88px) + 12px)}
+.site-header{position:sticky;top:0;z-index:50;background:#13202B;color:#F6F6F2;font-family:'Manrope',system-ui,sans-serif;font-size:17px;line-height:1.6;border-bottom:1px solid #2E3D48;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.site-header .sh-in{position:relative;max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;box-sizing:border-box}
+.site-header .sh-logo{display:flex;align-items:center;gap:8px;color:#F6F6F2;text-decoration:none;flex:none}
+.site-header .sh-logo:hover{color:#F6F6F2}
+.site-header .sh-logo svg{flex:none}
+.site-header .sh-logo>span{display:flex;flex-direction:column;font-weight:800;font-size:20px;letter-spacing:-0.03em;line-height:1}
+.site-header nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px 28px;font-size:16px;font-weight:600}
+.site-header nav>a{color:#DCE3E8;text-decoration:none}
+.site-header nav>a:hover{color:#F6F6F2}
+.site-header nav>a.sh-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:8px;background:#F6F6F2;color:#13202B}
+.site-header a:focus-visible,.site-header button:focus-visible{outline:3px solid #8FD6C2;outline-offset:2px;border-radius:4px}
+.sh-toggle{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:8px;border:1px solid #2E3D48;background:transparent;color:#F6F6F2;font:inherit;font-weight:700;font-size:16px;cursor:pointer}
+.sh-toggle .x{display:none}
+.site-header.open .sh-toggle .x{display:block}
+.site-header.open .sh-toggle .bars{display:none}
 .tools{position:relative}
 .tools summary{list-style:none;cursor:pointer;color:#8FD6C2;display:inline-flex;align-items:center;gap:6px;min-height:44px}
 .tools summary::-webkit-details-marker{display:none}
@@ -24,34 +42,40 @@ a{color:#0B6B58}a:hover{color:#084C3F}
 .tools-menu{position:absolute;top:calc(100% + 6px);left:0;z-index:20;min-width:260px;background:#1C2C39;border:1px solid #2E3D48;border-radius:12px;padding:8px;display:flex;flex-direction:column;box-shadow:0 10px 24px rgba(0,0,0,.25)}
 .tools-menu a{padding:10px 12px;border-radius:8px;display:flex;flex-direction:column;color:#F6F6F2;text-decoration:none}
 .tools-menu a small{color:#C9D3DA;font-weight:500;font-size:13.5px}
-.tools-menu a:hover{background:#2E3D48;color:#F6F6F2}
-@media (max-width:600px){.tools-menu{left:auto;right:auto}}
+.tools-menu a:hover,.tools-menu a[aria-current]{background:#2E3D48;color:#F6F6F2}
+@media (max-width:900px){
+  .site-header .sh-in{padding:10px 16px}
+  .site-header .sh-logo svg{width:40px;height:40px}
+  .site-header .sh-logo>span{font-size:18px}
+  .sh-toggle{display:inline-flex}
+  .site-header nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 16px 16px;background:#13202B;border-bottom:1px solid #2E3D48;box-shadow:0 12px 24px rgba(0,0,0,.25);max-height:calc(100vh - var(--sh-h,64px));overflow:auto}
+  .site-header.open nav{display:flex}
+  .site-header nav>a,.site-header .tools summary{display:flex;align-items:center;min-height:48px;border-bottom:1px solid #2E3D48}
+  .site-header nav>a.sh-cta{justify-content:center;margin-top:12px;border-bottom:0}
+  .site-header .tools-menu{position:static;min-width:0;margin:4px 0 8px;box-shadow:none}
+}
+@media (prefers-reduced-motion: reduce){.tools summary svg{transition:none}}
 </style>
 </head>
 <body>
-<div style="font-family: 'Manrope', system-ui, sans-serif; color: #13202B; background: #F6F6F2; font-size: 17px; line-height: 1.6">
-
-<header style="background: #13202B; color: #F6F6F2">
-<div style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
-<a href="#top" aria-label="T7 Technology Solutions, back to top" style="display: flex; align-items: center; gap: 8px; color: #F6F6F2; text-decoration: none">
-<svg width="46" height="46" viewBox="0 0 120 120" role="img" aria-label="T7" style="flex: none">
-<rect x="4" y="4" width="112" height="112" rx="28" fill="#0B6B58"></rect>
-<path d="M28 38 H90 L64 92 M45 38 V92" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"></path>
-</svg>
-<span style="display: flex; flex-direction: column; font-family: 'Manrope', sans-serif; font-weight: 800; font-size: 20px; letter-spacing: -0.03em; line-height: 1">
-<span>Technology</span>
-<span>Solutions</span>
-</span>
+<header class="site-header">
+<div class="sh-in">
+<a class="sh-logo" href="#top" aria-label="T7 Technology Solutions home">
+<svg width="46" height="46" viewBox="0 0 120 120" aria-hidden="true"><rect x="4" y="4" width="112" height="112" rx="28" fill="#0B6B58"></rect><path d="M28 38 H90 L64 92 M45 38 V92" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"></path></svg>
+<span><span>Technology</span><span>Solutions</span></span>
 </a>
-<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 28px; font-size: 16px; font-weight: 600">
-<a href="#offers" style="color: #DCE3E8; text-decoration: none">Offers &amp; pricing</a>
-<a href="#process" style="color: #DCE3E8; text-decoration: none">How it works</a>
+<button class="sh-toggle" type="button" aria-expanded="false" aria-controls="sh-nav">Menu <svg class="bars" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg><svg class="x" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></button>
+<nav id="sh-nav" aria-label="Main">
+<a href="#offers">Offers &amp; pricing</a>
+<a href="#process">How it works</a>
 <details class="tools"><summary>Free tools <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary><div class="tools-menu"><a href="/leak-finder">The Leak Finder<small>11 questions, 10 minutes</small></a><a href="/hourly">What's your hour worth?<small>A 2-minute calculator</small></a></div></details>
-<a href="#about" style="color: #DCE3E8; text-decoration: none">About</a>
-<a href="#contact" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 8px; background: #F6F6F2; color: #13202B; text-decoration: none">Book a free 30-minute call</a>
+<a href="#about">About</a>
+<a class="sh-cta" href="#contact">Book a free 30-minute call</a>
 </nav>
 </div>
 </header>
+<div style="font-family: 'Manrope', system-ui, sans-serif; color: #13202B; background: #F6F6F2; font-size: 17px; line-height: 1.6">
+
 
 <section id="top" style="background: #13202B; color: #F6F6F2">
 <div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 104px; display: flex; flex-wrap: wrap; gap: 56px; align-items: center">
@@ -278,5 +302,21 @@ a{color:#0B6B58}a:hover{color:#084C3F}
 </footer>
 
 </div>
+<script>
+(function(){
+  var h=document.querySelector('.site-header'); if(!h) return;
+  var bar=h.querySelector('.sh-in'), btn=h.querySelector('.sh-toggle'), nav=h.querySelector('nav');
+  function size(){document.documentElement.style.setProperty('--sh-h', bar.offsetHeight+'px');}
+  size(); addEventListener('resize', size); if(window.ResizeObserver) new ResizeObserver(size).observe(bar);
+  function close(){h.classList.remove('open'); btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click', function(){var o=h.classList.toggle('open'); btn.setAttribute('aria-expanded', o?'true':'false');});
+  nav.addEventListener('click', function(e){ if(e.target.closest('a')) close(); });
+  document.addEventListener('click', function(e){
+    var t=h.querySelector('.tools[open]'); if(t && !t.contains(e.target)) t.removeAttribute('open');
+    if(h.classList.contains('open') && !h.contains(e.target)) close();
+  });
+  document.addEventListener('keydown', function(e){ if(e.key==='Escape'){ close(); var t=h.querySelector('.tools[open]'); if(t) t.removeAttribute('open'); } });
+})();
+</script>
 </body>
 </html>
